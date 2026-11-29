@@ -1,8 +1,7 @@
 title: Landmarking
 url: https://isobelbarrott.github.io/Landmarking
 template:
-  params:
-    bootswatch:
+  bootstrap: 5
 reference:
   - title: Functions
     desc: ~
@@ -25,10 +24,10 @@ reference:
     contents:
       - '`data_repeat_outcomes`'
 navbar:
-  type: standard
   left:
-    - icon: fa-home
+    - icon: fas fa-home
       href: index.html
+      aria-label: Home
     - text: "Vignettes"
       menu:
       -  text: Introduction to Landmark Models and the R package Landmarking
@@ -36,9 +35,9 @@ navbar:
       -  text: How to use the R package 'Landmarking'
          href: articles/how_to_use.html
   right:
-    - icon: fa-github fa-lg
+    - icon: fab fa-github fa-lg
       text: "github"
       href: https://github.com/isobelbarrott/Landmarking/
-    - icon: fa-file-code-o
+    - icon: far fa-file-code
       text: "Functions"
       href: reference/index.html
