@@ -4,97 +4,61 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Introduction to Landmark Models and the R package Landmarking • Landmarking</title>
-<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha256-nuL8/2cJ5NDSSwnKD8VqreErSWHtnEP9E7AySL+1ev4=" crossorigin="anonymous"></script><!-- bootstrap-toc --><link rel="stylesheet" href="../bootstrap-toc.css">
-<script src="../bootstrap-toc.js"></script><!-- Font Awesome icons --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css" integrity="sha256-mmgLkCYLUQbXn0B1SRqzHar6dCnv9oZFPEC1g1cwlkk=" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/v4-shims.min.css" integrity="sha256-wZjR52fzng1pJHwx4aV2AO3yyTOXrcDW7jBpJtTwVxw=" crossorigin="anonymous">
-<!-- clipboard.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><!-- headroom.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/headroom.min.js" integrity="sha256-AsUX4SJE1+yuDu5+mAVzJbuYNPHj/WroHuZ8Ir/CkE0=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/jQuery.headroom.min.js" integrity="sha256-ZX/yNShbjqsohH1k95liqY9Gd8uOiE1S4vZc+9KQ1K4=" crossorigin="anonymous"></script><!-- pkgdown --><link href="../pkgdown.css" rel="stylesheet">
-<script src="../pkgdown.js"></script><meta property="og:title" content="Introduction to Landmark Models and the R package Landmarking">
-<!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js" integrity="sha256-nvJJv9wWKEm88qvoQl9ekL2J+k/RWIsaSScxxlsrv8k=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js" integrity="sha256-84DKXVJXs0/F8OTMzX4UR909+jtl4G7SPypPavF+GfA=" crossorigin="anonymous"></script><!--[if lt IE 9]>
-<script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-<![endif]-->
+<script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Introduction to Landmark Models and the R package Landmarking">
 </head>
-<body data-spy="scroll" data-target="#toc">
+<body>
+    <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <div class="container template-article">
-      <header><div class="navbar navbar-standard navbar-fixed-top" role="navigation">
-  <div class="container">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <span class="navbar-brand">
-        <a class="navbar-link" href="../index.html">Landmarking</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.0.2</span>
-      </span>
-    </div>
+    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <div id="navbar" class="navbar-collapse collapse">
-      <ul class="nav navbar-nav">
-<li>
-  <a href="../index.html">
-    <span class="fa fa-home"></span>
+    <a class="navbar-brand me-2" href="../index.html">Landmarking</a>
 
-  </a>
-</li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Vignettes
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-<li>
-      <a href="../articles/Landmarking.html">Introduction to Landmark Models and the R package Landmarking</a>
-    </li>
-    <li>
-      <a href="../articles/how_to_use.html">How to use the R package 'Landmarking'</a>
-    </li>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="navbar" class="collapse navbar-collapse ms-3">
+      <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../index.html" aria-label="Home"><span class="fa fas fa-home"></span></a></li>
+<li class="active nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-vignettes" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Vignettes</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-vignettes">
+<li><a class="dropdown-item" href="../articles/Landmarking.html">Introduction to Landmark Models and the R package Landmarking</a></li>
+    <li><a class="dropdown-item" href="../articles/how_to_use.html">How to use the R package 'Landmarking'</a></li>
   </ul>
 </li>
       </ul>
-<ul class="nav navbar-nav navbar-right">
-<li>
-  <a href="https://github.com/isobelbarrott/Landmarking/" class="external-link">
-    <span class="fa fa-github fa-lg"></span>
-
-    github
-  </a>
-</li>
-<li>
-  <a href="../reference/index.html">
-    <span class="fa fa-file-code-o"></span>
-
-    Functions
-  </a>
-</li>
+<ul class="navbar-nav">
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/isobelbarrott/Landmarking/"><span class="fa fab fa-github fa-lg"></span> github</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html"><span class="fa far fa-file-code"></span> Functions</a></li>
       </ul>
 </div>
-<!--/.nav-collapse -->
+
+
   </div>
-<!--/.container -->
-</div>
-<!--/.navbar -->
+</nav><div class="container template-article">
 
 
 
-      </header><div class="row">
-  <div class="col-md-9 contents">
-    <div class="page-header toc-ignore">
-      <h1 data-toc-skip>Introduction to Landmark Models and the R
-package Landmarking</h1>
+
+<div class="row">
+  <main id="main" class="col-md-9"><div class="page-header">
+
+      <h1>Introduction to Landmark Models and the R package Landmarking</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/isobelbarrott/Landmarking/blob/HEAD/vignettes/Landmarking.Rmd" class="external-link"><code>vignettes/Landmarking.Rmd</code></a></small>
-      <div class="hidden name"><code>Landmarking.Rmd</code></div>
-
+      <div class="d-none name"><code>Landmarking.Rmd</code></div>
     </div>
 
     
@@ -130,12 +94,12 @@ selection of time points, we define multiple landmark times and develop
 a model for each of these.</p>
 <blockquote>
 <p>Continuing the example and supposing we wish to be able to predict
-the risk of CVD disease for any age between 45 and 50 years old, we
-define six landmark ages (45, … , 50 years old) and fit six models for
-each of these. This is demonstrated in Figure 1.</p>
+the risk of a CVD event for any age between 45 and 50 years old, we
+define six landmark ages (45, … , 50 years old) and fit a model at each
+of these. This is demonstrated in Figure 1.</p>
 </blockquote>
 <div class="figure">
-<img src="../articles/landmarking_models.png" class="r-plt" alt="*Figure 1: Illustration of a landmark model with six landmark times (ages 45 to 50 years). The blue solid line represents the time interval of longitudinal (repeat measures) data that feeds into the first stage of the two-stage landmark model. The red dashed line represents the time interval of the time-to-event data to be inputted into the survival model which is the second stage of the landmark model. Events after the time horizon need to be censored within this framework.*" width="454"><p class="caption">
+<img src="landmarking_models.png" class="r-plt" alt="*Figure 1: Illustration of a landmark model with six landmark times (ages 45 to 50 years). The blue solid line represents the time interval of longitudinal (repeat measures) data that feeds into the first stage of the two-stage landmark model. The red dashed line represents the time interval of the time-to-event data to be inputted into the survival model which is the second stage of the landmark model. Events after the time horizon need to be censored within this framework.*" width="454"><p class="caption">
 <em>Figure 1: Illustration of a landmark model with six landmark times
 (ages 45 to 50 years). The blue solid line represents the time interval
 of longitudinal (repeat measures) data that feeds into the first stage
@@ -146,23 +110,25 @@ time horizon need to be censored within this framework.</em>
 </p>
 </div>
 <p>To form a model at each landmark age, landmark models use a
-<strong>two-stage model</strong> that is comprised of a extracting
-information from the <strong>longitudinal data</strong> which then feeds
-into <strong>survival model</strong>. The typical form of this is the
-last observation carried forward (LOCF) method and the Cox proportional
-hazards model respectively, although there are extensions and these are
-discussed in the `Features of the R package Landmarking’ section. Figure
-1 shows the time intervals of the longitudinal (repeat measures) data
-and time-to-event data that is included when using the model, which is
-relative to the landmark age and time horizon. It should be noted that
-all the longitudinal (repeat measures) data may be used, including those
-passed the landmark age, in the first stage to develop a model. The
-survival model is fit only for the time-to-event data between the
-landmark age and the time horizon with all individuals censored at the
-time horizon. For a Cox proportional hazard survival model, this has the
-advantage that proportional hazards is only assumed for the short period
-between the landmark time and the time horizon rather than the entire
-period up until the end of study.</p>
+<strong>two-stage model</strong>: information is extracted from the
+<strong>longitudinal data</strong> and then used in a <strong>survival
+model</strong>. The typical form of this is the last observation carried
+forward (LOCF) method and the Cox proportional hazards model
+respectively, although there are extensions and these are discussed in
+the section <a href="#features-of-the-r-package-landmarking">Features of
+the R package Landmarking</a>. Figure 1 shows the time intervals of the
+longitudinal (repeat measures) data and time-to-event data that is
+included when using the model, which is relative to the landmark age and
+time horizon. When the LME approach is used, all the longitudinal
+(repeat measures) data may be used to develop the model in the first
+stage, including measurements after the landmark age, but the values at
+the landmark age are predicted from the measurements up to the landmark
+age. The survival model is fit only for the time-to-event data between
+the landmark age and the time horizon with all individuals censored at
+the time horizon. For a Cox proportional hazards survival model, this
+has the advantage that proportional hazards is only assumed for the
+short period between the landmark time and the time horizon rather than
+the entire period up until the end of study.</p>
 </div>
 <div class="section level2">
 <h2 id="what-are-the-advantages-of-the-landmark-model">What are the advantages of the landmark model?<a class="anchor" aria-label="anchor" href="#what-are-the-advantages-of-the-landmark-model"></a>
@@ -189,19 +155,23 @@ longitudinal data. LME modelling means that the entire history of a risk
 factor is used to evaluate predicted risk, as opposed to the LOCF model
 where only one (the most recent) measurement is used. Moreover the LME
 allows a patient to have <strong>missing values</strong> for the
-variables in the response.</p>
+variables in the response, for example when risk factors are measured at
+different visits, although an individual needs at least one measurement
+of each of these variables up to the landmark age to be included in the
+survival model.</p>
 <p>Figure 2 illustrates the use of these two types of models to predict
 systolic blood pressure at the landmark time. The LOCF model simply uses
 the most recently observed value of a risk factor. On the other hand,
 the LME model uses the entire history of the values of the risk factor
 from the individual, in combination with the trend in the risk factor
 from individuals used to develop the model. Using the Landmarking
-package, it is possible include a covariance structure in the random
-effects meaning that other risk factors can inform predictions. This
-improves the accuracy of the estimated value of the risk factor at the
-landmark time value compared to the LOCF model.</p>
+package, several risk factors can be modelled together with correlated
+random effects, meaning that the measurements of other risk factors can
+inform the predicted value of a risk factor. This can improve the
+accuracy of the estimated value of the risk factor at the landmark time
+compared to the LOCF model.</p>
 <div class="figure">
-<img src="../articles/landmarking_lme_model.png" class="r-plt" alt="*Figure 2: Comparison of the LOCF and LME model to predict systolic blood pressure at a landmark age for an individual with 8 repeat measures.*" width="800"><p class="caption">
+<img src="landmarking_lme_model.png" class="r-plt" alt="*Figure 2: Comparison of the LOCF and LME model to predict systolic blood pressure at a landmark age for an individual with 8 repeat measures.*" width="800"><p class="caption">
 <em>Figure 2: Comparison of the LOCF and LME model to predict systolic
 blood pressure at a landmark age for an individual with 8 repeat
 measures.</em>
@@ -217,21 +187,24 @@ model that can be fit using this package, the Fine Gray model and the
 cause-specific model, using the parameter <em>survival_submodel</em> in
 the function <em>fit_LOCF_landmark</em> or <em>fit_LME_landmark</em>.
 The cause-specific model involves regression on the cause-specific
-hazard function. A covariate with a hazard rate greater than 1 is
+hazard function. A covariate with a hazard ratio greater than 1 is
 associated with an increased rate of the event of interest and less than
 1 with a decreased rate of the event. Conversely, the Fine Gray model
-involves regression on the cumulative incidence function (CIF). In this
-case, a covariate with a hazard rate greater than 1 is associated with
-an increased incidence of the event of interest and less than 1 with a
-decreased incidence of the event. Their differences has led to the
-proposal that the cause-specific model is preferred when the aim is to
-study the aetiology of a disease, and the Fine Gray model is preferred
-when the aim is prediction of the risk of an event.</p>
+involves regression on the subdistribution hazard, which is directly
+related to the cumulative incidence function (CIF). In this case, a
+covariate with a subdistribution hazard ratio greater than 1 is
+associated with an increased incidence of the event of interest and less
+than 1 with a decreased incidence of the event. These differences have
+led to the proposal that the cause-specific model is preferred when the
+aim is to study the aetiology of a disease, and the Fine Gray model is
+preferred when the aim is prediction of the risk of an event. With
+either model, the predicted risk of the event of interest accounts for
+the competing risks.</p>
 </div>
 <div class="section level3">
 <h3 id="cross-validation">3. Cross-validation<a class="anchor" aria-label="anchor" href="#cross-validation"></a>
 </h3>
-<p>Another feature of this package is that is makes it easy to perform
+<p>Another feature of this package is that it makes it easy to perform
 k-fold cross validation. The function <em>add_cv_number</em> assigns a
 fold to each individual in a dataset. When multiple landmark ages are
 defined within functions <em>fit_LOCF_landmark</em> or
@@ -253,7 +226,17 @@ functions.</p>
 (selecting option <code>fit_LME_longitudinal</code>) to show how they
 are made up of their helper functions. All these functions are available
 with the R package Landmarking.</p>
-<p><img src="../articles/fit_LOCF_landmark_model.png" class="r-plt" alt="" width="414"></p>
+<div class="figure">
+<img src="fit_LOCF_landmark_model.png" class="r-plt" alt="*Figure 3: The steps of the functions `fit_LOCF_landmark` and `fit_LME_landmark` and the helper functions they use. \* For `fit_LOCF_landmark` the covariates are all the variables in `covariates`, and for `fit_LME_landmark` all the variables in `predictors_LME`. Without cross-validation, the steps in the dashed box are carried out once, using all the individuals.*" width="449"><p class="caption">
+<em>Figure 3: The steps of the functions <code>fit_LOCF_landmark</code>
+and <code>fit_LME_landmark</code> and the helper functions they use. *
+For <code>fit_LOCF_landmark</code> the covariates are all the variables
+in <code>covariates</code>, and for <code>fit_LME_landmark</code> all
+the variables in <code>predictors_LME</code>. Without cross-validation,
+the steps in the dashed box are carried out once, using all the
+individuals.</em>
+</p>
+</div>
 <p>The first step of the functions <code>fit_LOCF_landmark</code> and
 <code>fit_LME_landmark</code> is forming the datasets that correspond to
 each value of the landmark ages in <code>x_L</code>. These datasets will
@@ -262,19 +245,17 @@ landmark age <code>x_L</code>. To be in the risk set at age
 <code>x_L</code> the individual must have:</p>
 <ul>
 <li><p>entered the study at a time up to and including the landmark age
-<code>x_L</code>. This means that the individual has at least one LOCF
-value for all variables in <code>covariate</code> for the case of
-<code>fit_LOCF_landmark</code>, or at least one LOCF value for all
-variables in <code>predictors_LME</code> for the case of
-<code>fit_LME_landmark</code>. This condition is necessary for the LOCF
-approach as the LOCF values at the landmark age <code>x_L</code> are
-extracted for all <code>covariates</code> and so at least one
-observation is needed of each of these. This condition is necessary for
-the LME approach, as the LOCF values at the landmark age
-<code>x_L</code> are extracted for <code>predictors_LME</code> and so at
-least one observation is needed of each of these. On the other hand, the
-function <code>fit_LME_landmark</code> allows for missing observations
-in <code>responses_LME</code> by the landmark age.</p></li>
+<code>x_L</code>. This means that the individual has at least one
+observation up to the landmark age of each variable in
+<code>covariates</code> for <code>fit_LOCF_landmark</code>, or of each
+variable in <code>predictors_LME</code> for
+<code>fit_LME_landmark</code>, as the LOCF values of these variables at
+the landmark age <code>x_L</code> are used in the survival model. The
+<code>responses_LME</code> may have missing values, but individuals
+without at least one observation of each of the
+<code>responses_LME</code> up to the landmark age are excluded from the
+survival model with a warning (their measurements are still used to fit
+the LME model).</p></li>
 <li><p>exited the study after and not including time
 <code>x_L</code>.</p></li>
 </ul>
@@ -296,7 +277,9 @@ cross-validation folds to each individual using the function
 refers to a data frame that contains the user-defined assignment of
 cross-validation folds.</p></li>
 </ul>
-<p>Alternatively, no cross-validation is performed.</p>
+<p>If neither is set, no cross-validation is performed, and the
+performance of the model is assessed on the same individuals that were
+used to fit it, which is likely to be optimistic.</p>
 <p>In the third and fourth steps the landmark model is fitted separately
 to each of the datasets that correspond to a landmark age
 <code>x_L</code> (with the <code>cross_validation_number</code> added).
@@ -336,41 +319,31 @@ model). For more information see
 <code><a href="../reference/fit_survival_model.html">help(fit_survival_model)</a></code>.</p>
 <p>In the fifth step, the performance of the model is assessed at the
 horizon time <code>x_hor</code> using the time-dependent area under the
-ROC curve (AUC), the Brier score and the index of prediction accuracy
-(IPA, a scaled Brier score), with standard errors for the AUC and Brier
-score, using the function <code>Score</code> from package
+ROC curve (AUC) and the Brier score, with their standard errors, using
+the function <code>Score</code> from package
 <code>riskRegression</code>. Inverse probability of censoring weighting
 (IPCW) is used to account for censoring, with a Kaplan-Meier model for
-censoring, i.e. censoring occurs independently of covariates.
-Calibration can be assessed with the <code>plot</code> method, either
-binned or as a smooth calibration curve summarised by the integrated
-calibration index (ICI), E50 and E90 (see
-<code><a href="../reference/get_calibration.html">help(get_calibration)</a></code>). For more information see
+censoring, which assumes that censoring is independent of the
+covariates. Calibration can be assessed with a calibration plot using
+the <code>plot</code> method. For more information see
 <code><a href="../reference/get_model_assessment.html">help(get_model_assessment)</a></code>.</p>
 </div>
-  </div>
-
-  <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
-
-      </div>
-
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 
 
-      <footer><div class="copyright">
-  <p></p>
-<p>Developed by Isobel Barrott, Jessica Barrett.</p>
+    <footer><div class="pkgdown-footer-left">
+  <p>Developed by Isobel Barrott, Jessica Barrett.</p>
 </div>
 
-<div class="pkgdown">
-  <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
+<div class="pkgdown-footer-right">
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
-      </footer>
+    </footer>
 </div>
-
 
 
 
